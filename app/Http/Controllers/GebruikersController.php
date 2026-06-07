@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\Prestatie;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -27,15 +29,9 @@ class GebruikersController extends Controller
     }
 
     // Verwerkt de validatie en slaat een nieuwe gebruiker op
-    public function store(Request $request)
+    public function store(StoreUserRequest $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required',
-            'password' => 'required',
-        ]);
-
-        User::create($request->all()); // Maakt een nieuwe gebruiker aan
+        User::create($request->validated()); // Maakt een nieuwe gebruiker aan
 
         return redirect()->route('gebruikers.index')
             ->with('success', 'Gebruiker is succesvol aangemaakt.'); // Redirect met succesmelding
@@ -54,14 +50,9 @@ class GebruikersController extends Controller
     }
 
     // Verwerkt de update van een gebruiker
-    public function update(Request $request, User $gebruiker)
+    public function update(UpdateUserRequest $request, User $gebruiker)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required',
-        ]);
-
-        $gebruiker->update($request->all()); // Update de gebruiker
+        $gebruiker->update($request->validated()); // Update de gebruiker
 
         return redirect()->route('gebruikers.index')
             ->with('success', 'Gebruiker is succesvol geupdate.'); // Redirect met succesmelding

@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
+use App\Http\Requests\StoreOefeningRequest;
+use App\Http\Requests\UpdateOefeningRequest;
 use App\Models\Oefening;
+use App\Models\Category;
+use Illuminate\Support\Facades\Storage;
+
 class OefeningenController extends Controller
 {
 
@@ -23,18 +27,20 @@ class OefeningenController extends Controller
 
     public function create()
     {
-        return view('oefeningen.create');
+        $categories = Category::all();
+        return view('oefeningen.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(StoreOefeningRequest $request)
     {
-        $request->validate([
-            'naam' => 'required',
-            'beschrijving' => 'required',
-            'foto' => 'required| url' ,
-        ]);
+        $data = $request->validated();
 
-        Oefening::create($request->all());
+        if ($request->hasFile('image_file')) {
+            $path = $request->file('image_file')->store('oefeningen', 'public');
+            $data['foto'] = Storage::url($path);
+        }
+
+        Oefening::create($data);
 
         return redirect()->route('oefeningen.index')
             ->with('success', 'Oefening created successfully.');
@@ -47,18 +53,26 @@ class OefeningenController extends Controller
 
     public function edit(Oefening $oefeningen)
     {
-        return view('oefeningen.edit', compact('oefeningen'));
+        $categories = Category::all();
+        return view('oefeningen.edit', compact('oefeningen', 'categories'));
     }
 
-    public function update(Request $request, Oefening $oefeningen)
+    public function update(UpdateOefeningRequest $request, Oefening $oefeningen)
     {
-        $request->validate([
-            'naam' => 'required',
-            'beschrijving' => 'required',
-            'foto' => 'required|url',
-        ]);
+        $data = $request->validated();
 
-        $oefeningen->update($request->all());
+        if ($request->hasFile('image_file')) {
+            // Delete old image if it exists and is local
+            if ($oefeningen->foto && str_contains($oefeningen->foto, '/storage/oefeningen/')) {
+                $oldPath = str_replace('/storage/', '', $oefeningen->foto);
+                Storage::disk('public')->delete($oldPath);
+            }
+
+            $path = $request->file('image_file')->store('oefeningen', 'public');
+            $data['foto'] = Storage::url($path);
+        }
+
+        $oefeningen->update($data);
 
         return redirect()->route('oefeningen.index')
             ->with('success', 'Oefening updated successfully');
@@ -67,14 +81,14 @@ class OefeningenController extends Controller
 
     public function destroy(Oefening $oefeningen)
     {
+        if ($oefeningen->foto && str_contains($oefeningen->foto, '/storage/oefeningen/')) {
+            $oldPath = str_replace('/storage/', '', $oefeningen->foto);
+            Storage::disk('public')->delete($oldPath);
+        }
+
         $oefeningen->delete();
 
         return redirect()->route('oefeningen.index')
             ->with('success', 'Oefening deleted successfully');
     }
-
-
-
-
-
 }

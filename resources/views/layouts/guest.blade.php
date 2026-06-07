@@ -1,86 +1,38 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Language" content="en">
-    <title>{{ config('app.name', 'Laravel') }}</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-     <link href="https://cdn.datatables.net/v/dt/dt-2.1.8/datatables.min.css" rel="stylesheet">
-     <link href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+        <title>{{ config('app.name', 'SummaMove') }}</title>
 
-     <link href="{{ asset('css/app.css') }}" rel="stylesheet" />
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-
-
-</head>
-<body>
-
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            <a class="navbar-brand" >Distributiecentrum Bart</a>
-            <button class="navbar-toggler " type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon "></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link   @if (request()->routeIs('gebruikers.index') || request()->routeIs('gebruikers.show') || request()->routeIs('gebruikers.create')  ) active  @endif" href="{{ route('gebruikers.index') }}">Gebruikers</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link   @if (request()->routeIs('oefeningen.index') || request()->routeIs('oefeningen.show') || request()->routeIs('oefeningen.create')  ) active  @endif"  href="{{ route('oefeningen.index') }}">Oefeningen</a>
-
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link @if (request()->routeIs('prestaties.index') ) active  @endif"  href="{{ route('prestaties.index') }}">Prestaties</a>
-
-
-                    </li>
-
-
-
-
-                </ul>
+        <!-- Scripts -->
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="font-sans text-gray-900 antialiased bg-gray-50">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
+            <div>
+                <a href="/">
+                    <div class="bg-indigo-600 p-3 rounded-2xl shadow-xl shadow-indigo-200">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                </a>
             </div>
+
+            <div class="w-full sm:max-w-md mt-6 px-8 py-10 bg-white shadow-2xl shadow-gray-200 overflow-hidden sm:rounded-3xl border border-gray-100">
+                {{ $slot }}
+            </div>
+
+            <footer class="mt-8 text-center text-gray-400 text-sm">
+                <p>&copy; {{ date('Y') }} SummaMove. Your fitness journey starts here.</p>
+            </footer>
         </div>
-    </nav>
-
-
-    @isset($header)
-    <div class="py-5 text-white hero bg-hero">
-        <div class="container text-center">
-            <h1 class="display-4"> {{ $header }} </h1>
-            <p class="lead"></p>
-        </div>
-    </div>
-
-    @endisset
-
-    <main>
-        {{ $slot }}
-    </main>
-
-
-<footer class="py-3 mt-5 text-center bg-light">
-    <p class="mb-0">&copy; 2024 Your Company Name. All rights reserved.</p>
-  </footer>
-
-<script src="https://cdn.datatables.net/v/dt/dt-2.1.8/datatables.min.js"></script>
-
-
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
-
-
-</body>
+    </body>
 </html>

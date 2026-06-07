@@ -1,66 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ⚡ SummaMove - Your Personal Fitness Evolution
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SummaMove** is a modern, personalized fitness tracking application designed to help users manage their workout routines, track daily achievements, and stay motivated within a growing community of fitness enthusiasts.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🎯 The Core Concept
+The application bridges the gap between a sterile workout log and a personal coach. It provides a warm, interactive environment where users can explore a library of exercises, categorize them, and log their performance (reps, duration, date) in a beautifully designed interface that adapts to the user.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Key Features (Implemented)
 
-## Learning Laravel
+### 👤 Personal Experience
+- **Personalized Dashboard**: A dynamic greeting system (Morning/Afternoon/Evening) that welcomes the user by name.
+- **User-Specific Tracking**: The dashboard and performance logs are strictly filtered to show only the logged-in user's data.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 🏋️ Exercise Management
+- **Exercise Library**: A comprehensive list of exercises with detailed descriptions and images.
+- **Categorization**: Exercises are organized into meaningful categories (e.g., Cardio, Strength, Flexibility, Balance).
+- **Smart Uploads**: Support for both external image URLs and direct file uploads from the user's device.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 📈 Progress Tracking
+- **Performance Logs**: Track reps, start/end times, and dates for every exercise.
+- **Human-Readable Timestamps**: "2 hours ago" instead of static dates for better context.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🌍 Global Ready
+- **Multi-Language Support**: Full support for **English (EN)** and **Dutch (NL)** with a seamless language switcher in the navigation bar.
 
-## Laravel Sponsors
+### 🎨 Modern UI/UX
+- **Tailwind CSS Design**: A clean, professional, and "friendly" aesthetic with soft shadows, rounded corners, and energetic accent colors.
+- **Unified Layouts**: Consistent navigation and styling across all pages (Dashboard, Profile, Exercises, Performances).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 🛠️ Tech Stack
+- **Framework**: Laravel 11 (Latest)
+- **Database**: SQLite (Portable & Fast)
+- **Frontend**: Tailwind CSS & Laravel Breeze
+- **Architecture**: MVC with custom FormRequests for clean validation logic.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+---
 
-## Contributing
+## 🚀 Roadmap: Future Scalability
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. 📊 Data Visualization & Analytics
+- **Progress Charts**: Integration of **Chart.js** to show visual trends of user performance over weeks/months.
+- **Goal Setting**: Allow users to set specific targets (e.g., "50 Push-ups a day") and show a progress bar towards that goal.
 
-## Code of Conduct
+### 2. 📱 Mobile Expansion
+- **RESTful API**: Develop a specialized API layer using **Laravel Sanctum** to support a future React Native or Flutter mobile application.
+- **PWA Support**: Turn the web app into a **Progressive Web App** for offline access and mobile home-screen installation.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3. 🤝 Social & Gamification
+- **Leaderboards**: Friendly competition by showing top performers in specific categories (with privacy controls).
+- **Badges & Achievements**: Reward users with digital badges for consistency (e.g., "7 Day Streak").
 
-## Security Vulnerabilities
+### 4. 🤖 AI Integration
+- **Smart Recommendations**: An AI-driven engine that suggests exercises based on the user's past performance and goals.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 💻 Installation & Setup
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Clone & Install**:
+   ```bash
+   composer install
+   npm install
+   ```
+2. **Environment**:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+3. **Database**:
+   ```bash
+   # Ensure DB_DATABASE=database/database.sqlite in .env
+   php artisan migrate:fresh --seed
+   ```
+4. **Storage**:
+   ```bash
+   php artisan storage:link
+   ```
+5. **Run**:
+   ```bash
+   php artisan serve
+   ```
+
+---
+
+*Built with ❤️ for fitness enthusiasts by SummaMove Team.*

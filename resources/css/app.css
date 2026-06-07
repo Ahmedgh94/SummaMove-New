@@ -14,6 +14,37 @@ body {
     background: var(--background-color);
     color: var(--primary-color);
 }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom button improvements to complement Bootstrap buttons */
+.btn-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    transition: transform .08s ease, box-shadow .12s ease, opacity .12s ease;
+    font-weight: 600;
+}
+.btn-custom:hover {
+    transform: translateY(-2px);
+}
+.btn-custom:active {
+    transform: translateY(0);
+}
+.btn-custom-primary { background-color: #2563eb; color: #fff; border: 1px solid rgba(0,0,0,0.06); }
+.btn-custom-info { background-color: #06b6d4; color: #fff; border: 1px solid rgba(0,0,0,0.06); }
+.btn-custom-danger { background-color: #ef4444; color: #fff; border: 1px solid rgba(0,0,0,0.06); }
+.btn-custom-success { background-color: #16a34a; color: #fff; border: 1px solid rgba(0,0,0,0.06); }
+
+/* Make small buttons a bit more compact */
+.btn-sm.btn-custom { padding: 0.3rem 0.6rem; font-size: .85rem; }
+
+
 .navbar {
     background: #212529;
 }

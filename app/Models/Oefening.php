@@ -12,6 +12,11 @@ class Oefening extends Model
     protected $table = "oefening";
     public $timestaps = false;
     protected $fillable = [
-        'naam','beschrijving', 'foto',
+        'naam','beschrijving', 'foto', 'category_id'
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }
